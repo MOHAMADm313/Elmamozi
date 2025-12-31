@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="majaleelm" content="علم آموز">   
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" href="img/shateldesctab.jpeg">  
+    <title>علم آموز|مجله علمی آنلاین</title>      
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div id="branding">
+          <h1><span class="highlight">علم آموز</span>مجله علمی</h1>
+          <div id="date-shamsi"></div>
+
+<script>
+  function showShamsiDate() {
+    const now = new Date();
+    // گرفتن اجزای تاریخ شمسی
+    const day = new Intl.DateTimeFormat('fa-IR', { day: 'numeric' }).format(now);
+    const month = new Intl.DateTimeFormat('fa-IR', { month: 'long' }).format(now);
+    const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(now);
+
+    // ترکیب به صورت روز / ماه / سال
+    const shamsiDate = `${day} ${month} ${year}`;
+    document.getElementById("date-shamsi").textContent = shamsiDate;
+  }
+
+  showShamsiDate();
+</script>
+
+<style>
+  #date-shamsi {
+    position: fixed;   /* همیشه ثابت روی صفحه */
+    top: 10px;
+    left: 10px;
+    background: #35424a;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    z-index: 2000;
+  }
+</style>
+        </div>
+        <nav>
+          <ul>
+            <li class="current"><a href="index.html">خانه</a></li>
+      </div>
+    </header>
+    <section id="showcase">
+      <div class="container">
+        <h1> مجله علمی علم‌آموز</h1>
+        <h2>حاوی علم روز</h2>
+      </div>
+    </section>      
+
+    <section id="newsletter">          
+        <h1>موضوع ها</h1>
+        <hr/>
+        
+        <form>
+    <section id="boxes">
+      <div class="container">
+        <div class="box">
+          <img src="./img/logo_nojom" alt="نجوم">
+          <h1>نجوم</h1>
+          <p>
+  برای دیدن صفحه نجوم 
+  <a href="nojom.html">اینجا کلیک کنید</a>.
+</p>
+<hr/>
+        </div>
+        <div class="box">
+          <img src="./img/logo_ph" alt="لوگوی فیزیک">
+          <h1>فیزیک</h1>
+          <p>
+  برای دیدن صفحه فیزیک
+  <a href="ph.html">اینجا کلیک کنید</a>.
+</p>
+<hr/>
+        </div>
+        <div class="box">
+          <h1>سایر</h1>
+            <p>
+              برای دیدن صفحات
+  <a href="saier.html">اینجا کلیک کنید</a>.
+</p>
+        </div>
+        <hr>
+        <div class="box">
+            <h1><a href="ertebat">ارتباط با ما</a></h1>
+            </div>
+      </div>
+    </section>
+
+    <footer>
+      <p> ©MOHAMAD MAHDI 2026</p>
+    </footer>
+  </body>
+</html>

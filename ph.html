@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فیزیک | مجله علمی علم روز</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; background:#f7f7f7; margin:0; }
+    .container { width:90%; margin:auto; }
+    header { background:#35424a; color:#fff; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; }
+    header a.home-btn { background:#e8491d; color:#fff; padding:8px 15px; text-decoration:none; border-radius:5px; }
+    .search-panel { background:#fff; padding:10px; margin:15px 0; border:1px solid #ddd; }
+    .search-panel input { width:100%; padding:8px; font-size:16px; }
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .box {
+      background:#fff;
+      border:1px solid #ddd;
+      padding:10px;
+      transition: background 0.3s;
+    }
+    .box:hover { background:#f0f0f0; }
+    /* لینک‌ها مثل متن عادی باشند */
+    .box a {
+      color: inherit;       /* رنگ متن والد */
+      text-decoration: none; /* بدون زیرخط */
+      display: block;        /* کل باکس کلیک‌پذیر شود */
+    }
+    footer { background:#e8491d; color:#fff; text-align:center; padding:10px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <header>
+   <h1>صفحه فیزیک</h1>
+    <a href="index.html" class="home-btn">خانه</a>
+  </header>
+
+  <main class="container">
+    <!-- پنل جستجو -->
+    <div class="search-panel">
+      <input type="text" id="searchInput" placeholder="جستجوی دانش‌نامه...">
+    </div>
+
+    <!-- باکس‌های دانش‌نامه -->
+    <div class="boxes" id="boxes">
+      <div class="box">
+        <a href="daneshname/mechanics.html">
+          <h3>مکانیک</h3>
+          <p>.</p>
+        </a>
+      </div>
+  
+    </div>
+  </main>
+
+  <footer>
+    <p>© محمد مهدی 2026</p>
+  </footer>
+
+  <script>
+    // جستجوی زنده
+    document.getElementById("searchInput").addEventListener("keyup", function() {
+      let input = this.value.toLowerCase();
+      let boxes = document.querySelectorAll("#boxes .box");
+      boxes.forEach(box => {
+        let text = box.innerText.toLowerCase();
+        box.style.display = text.includes(input) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
