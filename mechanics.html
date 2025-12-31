@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>منوی مکانیک دایره‌ای</title>
+  <style>
+    body {
+      background: #0b1023;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #ffd700;
+    }
+
+    /* چرخ‌دنده مرکزی */
+    .gear-center {
+      width: 120px;
+      height: 120px;
+      background: #ffd700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    /* دایره گزینه‌ها */
+    .circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 400px;
+      height: 400px;
+      margin: -200px;
+    }
+
+    .option {
+      width: 80px;
+      height: 80px;
+      background: #2a2d45;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 80px;
+      color: #fff;
+      position: absolute;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .option:hover {
+      transform: scale(1.3);       /* بزرگ‌تر شدن */
+      background: #00c3ff;         /* آبی روشن */
+      color: #000;                 /* متن سیاه برای خوانایی */
+      box-shadow: 0 0 15px #00c3ff; /* درخشش آبی */
+      z-index: 5;
+    }
+    .option a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>پروژه‌های مکانیکی</h1>
+
+  <!-- چرخ‌دنده مرکزی -->
+  <div class="gear-center">⚙️</div>
+
+  <!-- گزینه‌ها دور چرخ‌دنده -->
+  <div class="circle" id="circle">
+    <div class="option"><a href="gearbox.html">گیربکس</a></div>
+    <div class="option"><a href="hydraulics.html">هیدرولیک</a></div>
+    <div class="option"><a href="pneumatics.html">پنوماتیک</a></div>
+    <div class="option"><a href="robotics.html">رباتیک</a></div>
+    <div class="option"><a href="cad.html">موتور</a></div>
+    <div class="option"><a href="materials.html">مواد</a></div>
+    <div class="option"><a href="h">mm</a> </div>
+  </div>
+
+  <script>
+    const circle = document.getElementById('circle');
+    const options = circle.querySelectorAll('.option');
+    const radius = 160;
+
+    // جایگذاری خودکار گزینه‌ها روی دایره
+    function positionOptions() {
+      options.forEach((opt, i) => {
+        const step = (2 * Math.PI) / options.length;
+        const x = radius * Math.cos(i * step);
+        const y = radius * Math.sin(i * step);
+        opt.style.left = (200 + x - 40) + "px"; // 40 نصف عرض
+        opt.style.top = (200 + y - 40) + "px";  // 40 نصف ارتفاع
+      });
+    }
+
+    positionOptions();
+  </script>
+
+</body>
+</html>
